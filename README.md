@@ -3,7 +3,7 @@
 Data Structures – Individual Term Project (2026/2027)
 Project 5: Hospital Patient Priority Management System
 
-Author: <İKBAL DOĞAN> – <1007668>
+Author: İKBAL DOĞAN – <1007668>
 
 ## About
 
