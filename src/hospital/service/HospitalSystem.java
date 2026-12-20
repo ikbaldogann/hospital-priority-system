@@ -47,6 +47,22 @@ public class HospitalSystem {
         return p;
     }
 
+    /**
+     * Admits an already-created patient (e.g. loaded from a file).
+     * The clock moves forward to the patient's arrival time if needed.
+     */
+    public void admitPatient(Patient p) {
+        if (p == null)
+            throw new IllegalArgumentException("Patient cannot be null.");
+        if (patients.contains(p.getId()))
+            throw new IllegalArgumentException("A patient with ID " + p.getId() + " already exists.");
+        if (p.getStatus() != Patient.Status.WAITING)
+            throw new IllegalArgumentException("Only waiting patients can be admitted.");
+        if (p.getArrivalTime() > currentTime) currentTime = p.getArrivalTime();
+        patients.put(p.getId(), p);
+        waitingList.insert(p);
+    }
+
     /** Returns the patient with the given ID, or null if not found. */
     public Patient findPatient(String id) {
         if (id == null || id.isBlank()) return null;
